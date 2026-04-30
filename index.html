@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Dynamic JSON Quiz App</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <div class="container">
+            <h1>Interactive Quiz Engine</h1>
+
+            <!-- STATE 1: File Upload -->
+            <div id="upload-section" class="card">
+                <p>Choose your input method:</p>
+
+                <div class="input-toggle">
+                    <input
+                        type="file"
+                        id="file-input"
+                        accept=".json"
+                        style="display: none"
+                    />
+
+                    <label for="file-input" class="custom-upload-btn"
+                        >Upload File</label
+                    >
+
+                    <button onclick="showInput('paste')">Paste JSON</button>
+                </div>
+
+                <!-- Paste Input -->
+                <div
+                    id="paste-wrapper"
+                    class="method-container"
+                    style="display: none"
+                >
+                    <textarea
+                        id="json-paste"
+                        placeholder='Paste your JSON here... [ { "question": "...", "options": [...], "answer": "..." } ]'
+                    ></textarea>
+                    <button id="load-pasted-json">Start from Paste</button>
+                </div>
+
+                <div id="file-error" class="error-message"></div>
+            </div>
+
+            <!-- STATE 2: The Quiz Interface -->
+            <div id="quiz-section" class="card" style="display: none">
+                <div class="quiz-header">
+                    <span id="progress-text">Question 1 of 5</span>
+                    <div class="progress-bar-container">
+                        <div id="progress-bar"></div>
+                    </div>
+                </div>
+
+                <h2 id="question-text">Question text goes here?</h2>
+
+                <div id="options-container" class="options-grid">
+                    <!-- Buttons will be injected here by JavaScript -->
+                </div>
+                <!-- Inside quiz-section -->
+                <div class="controls">
+                    <button id="back-btn" disabled>Back</button>
+                    <button id="next-btn" disabled>Next Question</button>
+                </div>
+            </div>
+
+            <!-- STATE 3: Final Results -->
+            <div id="result-section" class="card">
+                <h2>Quiz Completed!</h2>
+                <p class="final-score">
+                    You scored: <span id="score-display">0</span>
+                </p>
+
+                <!-- This MUST exist for the JS to work -->
+                <div id="quiz-summary" class="summary-container"></div>
+
+                <button onclick="location.reload()">Restart Quiz</button>
+            </div>
+        </div>
+
+        <script src="script.js"></script>
+    </body>
+</html>
